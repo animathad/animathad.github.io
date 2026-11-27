@@ -3,10 +3,24 @@ layout: Post
 permalink: /projects
 content-type: static
 title: Projects
-description: Platform engineering projects I've built or led at Adobe and Rakuten.
+description: Agentic code review, CI/CD, and platform engineering projects I've built or led at Adobe and Rakuten.
 ---
 
-<p class="about-lead">A few of the platform engineering projects I've built or led — mostly developer platforms and the service infrastructure underneath them.</p>
+<p class="about-lead">A few of the projects I've built or led — agentic code review, and the developer platforms and service infrastructure underneath it.</p>
+
+## Agentic code review (Talos) {#agentic-code-review}
+<div class="post-meta"><span class="tag">adobe</span> <span class="tag">ai</span> <span class="tag">code review</span></div>
+
+Talos is Adobe's AI pull-request review service, and it's what I spend most of my time on today. As an engineering manager in Adobe's Builders Experience group, I'm building agentic code review and the infrastructure to run agents at scale.
+
+The bet behind it: the next generation of software engineers will be *builders*, not just coders — and review is where that shift gets tested first.
+
+## CI/CD platform {#ci-cd-platform}
+<div class="post-meta"><span class="tag">adobe</span> <span class="tag">ci/cd</span> <span class="tag">platform</span></div>
+
+I manage Adobe's default CI/CD systems and services — the build and release pipelines Adobe's engineers ship on every day.
+
+I presented part of this work at ArgoCon 2022: [*From PR to Artifactory in 60 Secs!*](https://www.youtube.com/watch?v=JD3dRElwXMM), on the release pipeline for the Adobe Service Runtime Java libraries.
 
 ## Adobe Service Runtime {#adobe-service-runtime}
 <div class="post-meta"><span class="tag">adobe</span> <span class="tag">java</span></div>

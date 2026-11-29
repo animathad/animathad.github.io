@@ -1,7 +1,17 @@
-<header class="home-hero">
-    <div class="home-hero__avatar">
-        <img src="{{ '/assets/img/profile.svg' | relative_url }}" alt="{{ site.author.name }}" width="78" height="78">
-    </div>
+<header class="home-hero floor" id="floor">
+    <svg class="floor__svg" aria-hidden="true"><path class="belt belt--base"/><path class="belt belt--tread"/></svg>
+    <nav class="floor__crates" aria-label="On the belt: recent writing and pages">
+        {%- for post in site.posts limit: 6 -%}
+        <a class="crate crate--post" href="{{ post.url | relative_url }}" data-kind="Post" data-title="{{ post.title | strip_html | escape }}" aria-label="Post: {{ post.title | strip_html | escape }}"><span>{{ forloop.index | prepend: '0' }}</span></a>
+        {%- endfor -%}
+        {%- assign belt_notes = site.notes | where: "feed", "show" | sort: "date" | reverse -%}
+        {%- for note in belt_notes limit: 2 -%}
+        <a class="crate crate--note" href="{{ note.url | relative_url }}" data-kind="Note" data-title="{{ note.title | strip_html | escape }}" aria-label="Note: {{ note.title | strip_html | escape }}"><span>N{{ forloop.index }}</span></a>
+        {%- endfor -%}
+        <a class="crate crate--page" href="{{ '/projects' | relative_url }}" data-kind="Page" data-title="Projects" aria-label="Page: Projects"><span>PR</span></a>
+        <a class="crate crate--page" href="{{ '/about' | relative_url }}" data-kind="Page" data-title="About" aria-label="Page: About"><span>AB</span></a>
+    </nav>
+    <div class="floor__inner">
     <h1 class="home-hero__name">{{ site.author.name }}</h1>
     <p class="home-hero__headline">{{ site.tagline }}</p>
     <p class="home-hero__intro">
@@ -32,11 +42,25 @@
         </a>
         {%- endif -%}
     </div>
+
+    <div class="console">
+        <div class="readout" aria-live="polite">
+            <span class="readout__k label">Belt</span>
+            <a class="readout__v">Point at a crate to see what it carries</a>
+        </div>
+        <div class="console__row">
+            <button type="button" class="console__btn" id="belt-pause" aria-pressed="false">Pause belt</button>
+            <label class="console__speed label">Speed <input type="range" id="belt-speed" min="0.25" max="4" step="0.25" value="1"></label>
+            <button type="button" class="console__btn" id="belt-dispense">Add a crate</button>
+            <span class="counter"><span class="label">Reviewed this visit</span><span class="counter__n">0000</span></span>
+        </div>
+    </div>
+    </div>
 </header>
 
 {%- assign recent_posts = site.posts | slice: 0, 5 -%}
 {%- if recent_posts.size > 0 -%}
-<section class="home-section">
+<section class="home-section reveal">
     <div class="home-section__head">
         <h2 class="home-section__title">Latest writing</h2>
         <a class="home-section__more" href="{{ '/posts' | relative_url }}">All posts →</a>
@@ -52,7 +76,7 @@
 
 {%- assign garden_notes = site.notes | where: "feed", "show" | sort: "date" | reverse -%}
 {%- if garden_notes.size > 0 -%}
-<section class="home-section">
+<section class="home-section reveal">
     <div class="home-section__head">
         <h2 class="home-section__title">From the garden</h2>
         <a class="home-section__more" href="{{ '/notes' | relative_url }}">Explore all →</a>

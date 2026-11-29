@@ -32,10 +32,10 @@ and deployed to GitHub Pages via GitHub Actions.
 ## Editing the site
 
 - Identity, links, and settings: `_config.yml` (restart the server after changes).
-- Design system: `assets/css/portfolio.css` (colours, fonts, components).
+- Design system: `assets/css/factory.css` (colours, fonts, components).
+- Interactions: `assets/js/factory.js` (home-page conveyor belt, command palette, day/night shift, post filter).
 - Home page: `_includes/Homepage.html` · Nav: `_includes/Nav.html` · Footer: `_includes/Footer.html`.
 - About page: `pages/about.md`.
-- Swap the placeholder monogram (`assets/img/profile.svg`) for a real photo any time.
 
 ## Running locally
 

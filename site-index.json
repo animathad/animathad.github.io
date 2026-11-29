@@ -1,0 +1,16 @@
+---
+permalink: /site-index.json
+---
+[
+{%- for post in site.posts -%}
+{"t":{{ post.title | strip_html | jsonify }},"u":{{ post.url | relative_url | jsonify }},"k":"Post"},
+{%- endfor -%}
+{%- for note in site.notes -%}
+{"t":{{ note.title | strip_html | jsonify }},"u":{{ note.url | relative_url | jsonify }},"k":"Note"},
+{%- endfor -%}
+{"t":"Home","u":"{{ '/' | relative_url }}","k":"Page"},
+{"t":"Blog","u":"{{ '/posts' | relative_url }}","k":"Page"},
+{"t":"Garden","u":"{{ '/notes' | relative_url }}","k":"Page"},
+{"t":"Projects","u":"{{ '/projects' | relative_url }}","k":"Page"},
+{"t":"About","u":"{{ '/about' | relative_url }}","k":"Page"}
+]

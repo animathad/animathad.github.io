@@ -42,7 +42,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400..600&family=Onest:wght@400..700&family=Unbounded:wght@400..800&display=swap" rel="stylesheet">
 
     {%- if page.title -%}
     <meta content="{{ page.title }}" property="og:title">
@@ -60,27 +60,29 @@
     <link href="{{ site.baseurl }}/assets/css/style.css" rel="stylesheet" media="all" class="default" />
     <link href="{{ site.baseurl }}/assets/css/main.css" rel="stylesheet" media="all" class="default" />
     <link href="{{ site.baseurl }}/assets/css/Util.css" rel="stylesheet" media="all" class="default" />
-    <link href="{{ site.baseurl }}/assets/css/portfolio.css" rel="stylesheet" media="all" class="default" />
+    <link href="{{ site.baseurl }}/assets/css/factory.css" rel="stylesheet" media="all" class="default" />
+    <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('shift')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})();</script>
+    <script src="{{ site.baseurl }}/assets/js/factory.js" defer></script>
     <link rel="alternate" type="application/rss+xml" title="{{ site.heading }}" href="{{ site.url }}/feed.xml">
 </head>
 
 <body>
     <main>
     {%- include Nav.html -%}
-    <section class="section">
+    <section class="section" id="content">
         <div class="columns is-centered">
 
             <!-- Homepage Layout-->
             {%- if page.permalink == "/" -%}
-            <div class="column is-8-widescreen  is-8-desktop is-8-tablet is-12-mobile">
+            <div class="column shell shell--wide">
                     {%- if site.preferences.homepage.enabled -%}
                             <!--- Show Homepage -->
                             {%- include Homepage.html -%}
                     {%- else -%}
                             <!--- Show Feed Part -->
-                <div class="column is-6-widescreen  is-8-desktop is-8-tablet is-12-mobile">
+                <div class="column shell">
                             <h5 class="meta-title"><a href="/">← Home</a></h5>
-                            <div class="jumbo">{{page.title}}</div>
+                            <h1 class="jumbo">{{ page.title }}</h1>
                             {%- include Content.html -%}
                             {%- include Feed.html -%}
                 </div>
@@ -90,26 +92,19 @@
 
             <!--- Notes Feed Layout-->
             {%- if page.feedformat -%}
-            <div class="column is-6-widescreen  is-8-desktop is-8-tablet is-12-mobile">
+            <div class="column shell">
                 <h5 class="meta-title"><a href="/">← Home</a></h5>
-                    <div class="jumbo">{{page.title}}</div>
+                    <h1 class="jumbo">{{ page.title }}</h1>
                     {%- include Content.html -%}
                     {%- include Feed.html -%}
+            </div>
             {%- endif -%}
 
             <!--- Notes Layout-->
             {%- if page.content-type == "notes" -%}
-            <div class="column is-5-widescreen  is-6-desktop is-8-tablet is-12-mobile">
+            <div class="column shell">
                     <div class="note-page-section">
-                        <div>
-                            {%- if site.preferences.homepage.enabled -%}
-                            <a onclick="window.history.back();">
-                            {%- else -%}
-                            <a onclick="window.location.assign('/');">
-                            {%- endif -%}
-                                    <h5 class="meta-title">← BACK</h5>
-                            </a>
-                        </div>
+                        <a class="back" href="{{ '/notes' | relative_url }}" data-back>← Back</a>
                     <!--- List type Note Layout-->
                     {%- if page.format == "list" -%}
                     <style>
@@ -128,10 +123,12 @@
 
             <!--- Post Feed Layout-->
             {%- if page.permalink == "/posts" -%}
-            <div class="column is-6-widescreen  is-8-desktop is-8-tablet is-12-mobile">
+            <div class="column shell">
                 <h5 class="meta-title"><a href="/">← Home</a></h5>
-                <div class="jumbo">{{page.title}}</div>
+                <h1 class="jumbo">{{ page.title }}</h1>
                     {%- include Content.html -%}
+                    <input class="filter" id="post-filter" type="search" placeholder="Filter posts" aria-label="Filter posts" autocomplete="off">
+                    <p class="filter__count label" id="post-filter-count" aria-live="polite"></p>
                     {% for post in site.posts %}
                     <a class="writing-item" href="{{ site.baseurl }}{{ post.url }}">
                         <span class="writing-item__title">{{ post.title }}</span>
@@ -144,17 +141,9 @@
 
              <!--- Post Layout-->
              {%- if page.content-type == "post"  -%}
-             <div class="column is-5-widescreen  is-6-desktop is-8-tablet is-12-mobile">
+             <div class="column shell">
                      <div class="note-page-section">
-                         <div>
-                             {%- if site.preferences.homepage.enabled -%}
-                             <a onclick="window.history.back();">
-                             {%- else -%}
-                             <a onclick="window.location.assign('/');">
-                             {%- endif -%}
-                                     <h5 class="meta-title">← BACK</h5>
-                             </a>
-                         </div>
+                         <a class="back" href="{{ '/posts' | relative_url }}" data-back>← Back</a>
                      <h1>{{page.title}}</h1>
                      <div class="post-meta">
                          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
@@ -168,9 +157,9 @@
 
             <!--- Static Page Layout-->
             {%- if page.content-type == "static" -%}
-            <div class="column is-6-widescreen is-7-desktop is-8-tablet is-12-mobile">
+            <div class="column shell">
                     <div class="note-page-section static-page">
-                        <div class="jumbo">{{page.title}}</div>
+                        <h1 class="jumbo">{{ page.title }}</h1>
                         {%- include Content.html -%}
                     </div>
                 </div>

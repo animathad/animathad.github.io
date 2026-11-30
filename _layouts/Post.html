@@ -62,7 +62,17 @@
     <link href="{{ site.baseurl }}/assets/css/Util.css" rel="stylesheet" media="all" class="default" />
     <link href="{{ site.baseurl }}/assets/css/factory.css" rel="stylesheet" media="all" class="default" />
     <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('shift')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})();</script>
+    <script src="{{ '/assets/js/synth.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/neural-field.js' | relative_url }}" defer></script>
     <script src="{{ site.baseurl }}/assets/js/factory.js" defer></script>
+    {% if page.permalink == "/" %}
+    <link href="{{ '/assets/css/inference.css' | relative_url }}" rel="stylesheet">
+    <script src="{{ '/assets/js/constellation.js' | relative_url }}" defer></script>
+    {% endif %}
+    {% if page.permalink == "/projects" %}
+    <link href="{{ '/assets/css/talos.css' | relative_url }}" rel="stylesheet">
+    <script src="{{ '/assets/js/talos-explainer.js' | relative_url }}" defer></script>
+    {% endif %}
     <link rel="alternate" type="application/rss+xml" title="{{ site.heading }}" href="{{ site.url }}/feed.xml">
 </head>
 

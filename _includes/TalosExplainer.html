@@ -1,0 +1,80 @@
+<figure class="talos-fig" id="talos-pipeline" aria-labelledby="talos-fig1-cap">
+  <div class="talos-fig__head">
+    <div class="talos-fig__eyebrow">
+      <span class="talos-fig__num">FIGURE 1</span>
+      <span class="talos-fig__sep" aria-hidden="true">/</span>
+      <span>MULTI-AGENT REVIEW PIPELINE</span>
+    </div>
+    <div class="talos-fig__controls">
+      <div class="talos-seg" role="group" aria-label="Repository track">
+        <button type="button" class="talos-seg__btn is-active" data-talos-track="app">App code PR</button>
+        <button type="button" class="talos-seg__btn" data-talos-track="deploy">GitOps / Deploy PR</button>
+      </div>
+      <button type="button" class="talos-play" id="talos-play-btn" aria-pressed="false">▶ Run trace</button>
+    </div>
+  </div>
+
+  <div class="talos-funnel" aria-live="polite">
+    <div class="talos-funnel__item">
+      <span class="talos-funnel__label">Raw observations</span>
+      <strong class="talos-funnel__val" id="talos-stat-raw">11</strong>
+    </div>
+    <span class="talos-funnel__arrow" aria-hidden="true">→</span>
+    <div class="talos-funnel__item">
+      <span class="talos-funnel__label">Schema-grounded</span>
+      <strong class="talos-funnel__val" id="talos-stat-valid">7</strong>
+    </div>
+    <span class="talos-funnel__arrow" aria-hidden="true">→</span>
+    <div class="talos-funnel__item is-drop">
+      <span class="talos-funnel__label">Dropped by Challenge</span>
+      <strong class="talos-funnel__val" id="talos-stat-dropped">−4</strong>
+    </div>
+    <span class="talos-funnel__arrow" aria-hidden="true">→</span>
+    <div class="talos-funnel__item is-signal">
+      <span class="talos-funnel__label">Posted inline</span>
+      <strong class="talos-funnel__val" id="talos-stat-posted">3</strong>
+    </div>
+  </div>
+
+  <div class="talos-stages" role="tablist" aria-label="Pipeline stages">
+    <button type="button" class="talos-stage is-active" role="tab" aria-selected="true" data-talos-stage="0">
+      <span class="talos-stage__idx">01</span>
+      <span class="talos-stage__name">Context &amp; Route</span>
+      <span class="talos-stage__meta">Diff + base rules</span>
+    </button>
+    <button type="button" class="talos-stage" role="tab" aria-selected="false" data-talos-stage="1">
+      <span class="talos-stage__idx">02</span>
+      <span class="talos-stage__name">Parallel Fan-Out</span>
+      <span class="talos-stage__meta" id="talos-stage1-meta">7 specialists</span>
+    </button>
+    <button type="button" class="talos-stage" role="tab" aria-selected="false" data-talos-stage="2">
+      <span class="talos-stage__idx">03</span>
+      <span class="talos-stage__name">Validate</span>
+      <span class="talos-stage__meta">Typed schema</span>
+    </button>
+    <button type="button" class="talos-stage" role="tab" aria-selected="false" data-talos-stage="3">
+      <span class="talos-stage__idx">04</span>
+      <span class="talos-stage__name">Challenge</span>
+      <span class="talos-stage__meta">Adversarial filter</span>
+    </button>
+    <button type="button" class="talos-stage" role="tab" aria-selected="false" data-talos-stage="4">
+      <span class="talos-stage__idx">05</span>
+      <span class="talos-stage__name">Inline Review</span>
+      <span class="talos-stage__meta">High-signal PR</span>
+    </button>
+  </div>
+
+  <div class="talos-board" id="talos-board">
+    <div class="talos-board__visual" id="talos-visual"></div>
+    <div class="talos-board__detail">
+      <div class="talos-board__kicker" id="talos-detail-kicker">STAGE 01 · CONTEXT &amp; ROUTING</div>
+      <h4 class="talos-board__title" id="talos-detail-title">Ground every reviewer in the same cached PR snapshot</h4>
+      <p class="talos-board__desc" id="talos-detail-desc"></p>
+      <ul class="talos-board__notes" id="talos-detail-notes"></ul>
+    </div>
+  </div>
+
+  <figcaption class="talos-fig__cap" id="talos-fig1-cap">
+    <strong>Figure 1.</strong> Click any stage—or press <em>Run trace</em>—to follow how Talos narrows noisy raw model observations into high-precision inline comments. Switch tracks to compare application-code review against Kubernetes/Helm/Argo GitOps review. (Counts and sample findings are illustrative.)
+  </figcaption>
+</figure>

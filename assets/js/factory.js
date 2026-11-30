@@ -1,4 +1,4 @@
-/* Agent Factory: belt, bots, command palette, shift toggle, small interactions. */
+/* Inference Lab site shell: Sentinel orb, command palette, theme wipe, SFX & Overclock, micro-physics. */
 (() => {
   'use strict';
   const doc = document, root = doc.documentElement;
@@ -9,19 +9,22 @@
     get(k) { try { return area.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { area.setItem(k, v); } catch (e) { /* storage unavailable */ } }
   });
-  const local = store(window.localStorage), session = store(window.sessionStorage);
+  const local = store(window.localStorage);
   const el = (tag, cls, html) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; };
 
   let indexPromise = null;
   const loadIndex = () => indexPromise || (indexPromise = fetch('/site-index.json').then(r => r.json()).catch(() => []));
 
-  /* ---------- bots ---------- */
-  const botSVG = () => `<svg class="bot__svg" viewBox="0 0 64 64" aria-hidden="true">
-    <line x1="32" y1="14" x2="32" y2="6" class="bot__line"/><circle cx="32" cy="5" r="4" class="bot__bulb"/>
-    <rect x="8" y="14" width="48" height="40" rx="11" class="bot__head"/>
-    <circle cx="23" cy="32" r="8" class="bot__eye"/><circle cx="41" cy="32" r="8" class="bot__eye"/>
-    <circle cx="23" cy="32" r="3.5" class="bot__pupil"/><circle cx="41" cy="32" r="3.5" class="bot__pupil"/>
-    <path d="M25 45 Q32 50 39 45" class="bot__mouth"/></svg>`;
+  /* ---------- futuristic phosphor sentinel probe ---------- */
+  const sentinelSVG = () => `<svg class="bot__svg" viewBox="0 0 64 64" aria-hidden="true">
+    <line x1="32" y1="13" x2="32" y2="5" class="bot__line"/>
+    <circle cx="32" cy="4.5" r="3.5" class="bot__bulb"/>
+    <rect x="8" y="13" width="48" height="39" rx="14" class="bot__head"/>
+    <rect x="14" y="21" width="36" height="20" rx="8" class="bot__visor"/>
+    <circle cx="24" cy="31" r="4.5" class="bot__pupil"/>
+    <circle cx="40" cy="31" r="4.5" class="bot__pupil"/>
+    <path d="M25 46 Q32 49.5 39 46" class="bot__mouth"/>
+  </svg>`;
 
   let lookQueued = false, px = innerWidth / 2, py = innerHeight / 2;
   const look = () => {
@@ -29,8 +32,8 @@
     $$('.bot__svg').forEach(svg => {
       const r = svg.getBoundingClientRect();
       const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
-      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 140) * 3.6;
-      $$('.bot__pupil', svg).forEach(p => { p.style.transform = `translate(${dx / d * k}px, ${dy / d * k}px)`; });
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 140) * 3.8;
+      $$('.bot__pupil', svg).forEach(p => { p.style.transform = `translate(${(dx / d * k).toFixed(1)}px, ${(dy / d * k).toFixed(1)}px)`; });
     });
   };
   doc.addEventListener('pointermove', e => {
@@ -38,15 +41,16 @@
     if (!lookQueued) { lookQueued = true; requestAnimationFrame(look); }
   }, { passive: true });
 
-  /* ---------- day / night shift ---------- */
+  /* ---------- day / night lab ---------- */
   const shiftLabel = () => {
     const dark = root.getAttribute('data-theme') === 'dark';
-    $$('[data-shift-label]').forEach(n => { n.textContent = dark ? 'Night shift' : 'Day shift'; });
+    $$('[data-shift-label]').forEach(n => { n.textContent = dark ? 'Night lab' : 'Day lab'; });
     $$('[data-shift-toggle]').forEach(b => b.setAttribute('aria-pressed', String(dark)));
   };
   const setShift = t => { root.setAttribute('data-theme', t); local.set('shift', t); shiftLabel(); };
   const toggleShift = origin => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    window.InferenceSynth?.tick(next === 'dark' ? 0.35 : 0.8);
     if (!doc.startViewTransition || reduce) return setShift(next);
     const r = origin && origin.getBoundingClientRect ? origin.getBoundingClientRect() : null;
     root.style.setProperty('--vx', (r ? r.left + r.width / 2 : innerWidth / 2) + 'px');
@@ -55,34 +59,72 @@
     doc.startViewTransition(() => setShift(next)).finished.finally(() => root.classList.remove('shifting'));
   };
 
+  /* ---------- SFX toggle ---------- */
+  const syncSfx = () => {
+    const on = Boolean(window.InferenceSynth?.isEnabled());
+    $$('[data-sfx-toggle]').forEach(b => b.setAttribute('aria-pressed', String(on)));
+    $$('[data-sfx-label]').forEach(n => { n.textContent = on ? 'SFX On' : 'SFX Off'; });
+  };
+  const toggleSfx = () => {
+    window.InferenceSynth?.toggle();
+    syncSfx();
+  };
+
+  /* ---------- Overclock mode ---------- */
+  let overclockOn = false;
+  const setOverclock = (next) => {
+    overclockOn = Boolean(next);
+    root.dataset.overclock = overclockOn ? 'on' : 'off';
+    const btn = $('#overclock-btn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(overclockOn));
+      btn.classList.toggle('is-active', overclockOn);
+    }
+    window.InferenceSynth?.overclock(overclockOn);
+    window.InferenceBus?.emit('overclock', { on: overclockOn });
+  };
+  const toggleOverclock = () => setOverclock(!overclockOn);
+
   /* ---------- command palette ---------- */
   let palette = null;
   const openPalette = () => {
     if (!palette) palette = buildPalette();
-    if (!palette.open) { palette.showModal(); palette.reset(); }
+    if (!palette.open) {
+      window.InferenceSynth?.tick(0.6);
+      palette.showModal();
+      palette.reset();
+    }
   };
   function buildPalette() {
     const dlg = el('dialog', 'palette');
     dlg.setAttribute('aria-label', 'Search and commands');
-    dlg.innerHTML = `<input class="palette__in" type="text" placeholder="Search posts, notes and pages" aria-label="Search" autocomplete="off" spellcheck="false">
+    dlg.innerHTML = `<input class="palette__in" type="text" placeholder="Search posts, notes, tags, or commands" aria-label="Search" autocomplete="off" spellcheck="false">
       <ul class="palette__list" role="listbox"></ul>
-      <div class="palette__foot label"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div>`;
+      <div class="palette__foot label"><span>↑↓ move</span><span>↵ run / open</span><span>esc close</span></div>`;
     doc.body.appendChild(dlg);
     const input = $('.palette__in', dlg), list = $('.palette__list', dlg);
     let items = [], active = 0, data = [];
-    const commands = () => [
-      { t: root.getAttribute('data-theme') === 'dark' ? 'Switch to day shift' : 'Switch to night shift', k: 'Command', run: () => toggleShift() },
-      { t: 'Open a random post', k: 'Command', run: () => { const p = data.filter(d => d.k === 'Post'); if (p.length) location.href = p[Math.floor(Math.random() * p.length)].u; } }
-    ];
+    const commands = () => {
+      const cmds = [
+        { t: root.getAttribute('data-theme') === 'dark' ? 'Switch to day lab' : 'Switch to night lab', k: 'Command', run: () => toggleShift() },
+        { t: window.InferenceSynth?.isEnabled() ? 'Mute synth sound effects (SFX)' : 'Enable synth sound effects (SFX)', k: 'Command', run: () => toggleSfx() },
+        { t: overclockOn ? 'Disable Overclock mode' : 'Activate Overclock mode ⚡', k: 'Command', run: () => toggleOverclock() },
+        { t: 'Open a random post', k: 'Command', run: () => { const p = data.filter(d => d.k === 'Post'); if (p.length) location.href = p[Math.floor(Math.random() * p.length)].u; } }
+      ];
+      if ($('.sampler')) {
+        cmds.unshift({ t: 'Sample next token in Inference Lab', k: 'Lab', run: () => window.InferenceBus?.emit('command-sample') });
+      }
+      return cmds;
+    };
     const render = () => {
       const q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const match = d => q.every(w => (d.t + ' ' + d.k).toLowerCase().includes(w));
+      const match = d => q.every(w => (d.t + ' ' + d.k + ' ' + (d.tags || []).join(' ')).toLowerCase().includes(w));
       items = q.length
         ? commands().concat(data).filter(match).slice(0, 14)
         : commands().concat(data.filter(d => d.k === 'Page'), data.filter(d => d.k === 'Post').slice(0, 5));
       active = 0;
       list.innerHTML = '';
-      if (!items.length) { list.appendChild(el('li', 'palette__empty', 'Nothing matches that.')); return; }
+      if (!items.length) { list.appendChild(el('li', 'palette__empty', 'Nothing matches that query.')); return; }
       items.forEach((d, i) => {
         const li = el('li');
         const a = el(d.u ? 'a' : 'button', 'palette__item');
@@ -120,150 +162,66 @@
     return dlg;
   }
 
-  /* ---------- mascot (every page) ---------- */
+  /* ---------- Sentinel mascot (reacts to inference & reading progress) ---------- */
   function initMascot() {
-    const m = el('button', 'mascot', botSVG() + '<span class="mascot__say">Press <kbd>/</kbd> to search</span>');
+    const m = el('button', 'mascot', sentinelSVG() + '<span class="mascot__say">Press <kbd>/</kbd> to search</span>');
     m.type = 'button';
     m.setAttribute('aria-label', 'Open search and commands');
     m.addEventListener('click', openPalette);
     doc.body.appendChild(m);
+
+    const say = $('.mascot__say', m);
+    let quipTimer = 0;
+    const speak = (text, ms = 2400) => {
+      say.textContent = text;
+      m.classList.add('cheer');
+      clearTimeout(quipTimer);
+      quipTimer = setTimeout(() => {
+        m.classList.remove('cheer');
+        say.innerHTML = 'Press <kbd>/</kbd> to search';
+      }, ms);
+    };
+
+    if (window.InferenceBus) {
+      window.InferenceBus.on('token-sampled', d => {
+        if (d.done) speak('Sequence complete. Click a chip to branch.', 2800);
+        else if (d.forced) speak(`Steered → "${d.word}"`, 1800);
+        else if (d.wild) speak(`High entropy! Sampled "${d.word}"`, 2000);
+      });
+      window.InferenceBus.on('constellation-toss', () => speak('Nice orbital velocity.', 1800));
+      window.InferenceBus.on('overclock', d => speak(d.on ? 'Overclock active · 2.0x' : 'Nominal clock restored.', 2200));
+      window.InferenceBus.on('sfx', d => speak(d.enabled ? 'Web Audio synth online.' : 'Synth muted.', 1800));
+    }
+
     const article = $('.note-page-section:not(.static-page) .content');
     if (!article) return;
-    const say = $('.mascot__say', m);
     let done = false;
     const update = () => {
       const r = article.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / Math.max(1, r.height)));
       m.style.setProperty('--p', p.toFixed(3));
       if (p >= 0.99 && !done && r.height > innerHeight) {
-        done = true; say.textContent = 'End of the line. Thanks for reading.'; m.classList.add('cheer');
-        setTimeout(() => m.classList.remove('cheer'), 3200);
+        done = true;
+        window.InferenceSynth?.cheer();
+        speak('End of sequence. Thanks for reading.', 3400);
       }
     };
     addEventListener('scroll', update, { passive: true });
     update();
   }
 
-  /* ---------- factory floor (home) ---------- */
-  function initFloor() {
-    const floor = $('#floor'); if (!floor) return;
-    const svg = $('.floor__svg', floor), paths = $$('.belt', floor), holder = $('.floor__crates', floor);
-    const readK = $('.readout__k', floor), readV = $('.readout__v', floor), counter = $('.counter__n', floor);
-    const pauseBtn = $('#belt-pause'), speedIn = $('#belt-speed'), dispBtn = $('#belt-dispense');
-    const BASE = 46, QUIPS = ['LGTM', 'Ship it', 'Approved', 'No nits'];
-
-    const bot = el('button', 'bot', botSVG() + '<span class="bot__say" aria-hidden="true"></span>');
-    bot.type = 'button'; bot.setAttribute('aria-label', 'Review bot');
-    floor.appendChild(bot);
-    const botSay = $('.bot__say', bot);
-    let quip = 0, sayTimer = 0;
-    bot.addEventListener('click', () => {
-      botSay.textContent = QUIPS[quip++ % QUIPS.length];
-      botSay.classList.add('on');
-      bot.classList.remove('jump'); void bot.offsetWidth; bot.classList.add('jump');
-      clearTimeout(sayTimer); sayTimer = setTimeout(() => botSay.classList.remove('on'), 1500);
-    });
-
-    let crates = $$('.crate', holder);
-    let len = 1, botS = 0, off = 0, v = 0, boost = 0, last = 0, visible = true;
-    let paused = reduce, hold = false, touch = false;
-    let count = Number(session.get('reviewed')) || 0;
-    const prev = new Map();
-    const showCount = () => { counter.textContent = String(count).padStart(4, '0'); };
-    showCount();
-
-    const stamp = c => {
-      c.classList.add('ok'); count++; session.set('reviewed', String(count)); showCount();
-      bot.classList.remove('bop'); void bot.offsetWidth; bot.classList.add('bop');
-    };
-    const place = () => {
-      const n = crates.length;
-      crates.forEach((c, i) => {
-        const s = (((off + i * len / n) % len) + len) % len;
-        const p = paths[0].getPointAtLength(s);
-        c.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%)`;
-        const before = prev.get(c);
-        if (before !== undefined && before < botS && s >= botS) stamp(c);
-        prev.set(c, s);
-      });
-      paths[1].style.strokeDashoffset = (-off).toFixed(1);
-    };
-    const layout = () => {
-      const W = floor.clientWidth, H = floor.clientHeight, mobile = W < 700;
-      const bw = mobile ? 30 : 44, m = bw / 2 + 2;
-      const h = mobile ? 112 : H, x = m, y = m, w = W - 2 * m, hh = h - 2 * m;
-      const r = mobile ? hh / 2 : 36;
-      const d = `M${x + r},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + hh - r}A${r},${r} 0 0 1 ${x + w - r},${y + hh}H${x + r}A${r},${r} 0 0 1 ${x},${y + hh - r}V${y + r}A${r},${r} 0 0 1 ${x + r},${y}Z`;
-      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      paths.forEach(p => p.setAttribute('d', d));
-      floor.style.setProperty('--bw', bw + 'px');
-      len = paths[0].getTotalLength();
-      const bx = W * (mobile ? 0.74 : 0.8);
-      botS = bx - (x + r);
-      bot.style.left = bx + 'px'; bot.style.top = (y - bw / 2) + 'px';
-      prev.clear(); place();
-    };
-    new ResizeObserver(layout).observe(floor);
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(floor);
-
-    const select = c => {
-      $$('.crate.sel', holder).forEach(n => n.classList.remove('sel'));
-      if (!c) return;
-      c.classList.add('sel');
-      readK.textContent = c.dataset.kind; readV.textContent = c.dataset.title; readV.setAttribute('href', c.getAttribute('href'));
-    };
-    const wire = c => {
-      c.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
-      c.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { hold = true; select(c); } });
-      c.addEventListener('pointerleave', () => { hold = false; });
-      c.addEventListener('focus', () => { hold = true; select(c); });
-      c.addEventListener('blur', () => { hold = false; });
-      c.addEventListener('click', e => { if (touch && !c.classList.contains('sel')) { e.preventDefault(); select(c); } });
-    };
-    crates.forEach(wire);
-
-    const syncPause = () => { pauseBtn.textContent = paused ? 'Start belt' : 'Pause belt'; pauseBtn.setAttribute('aria-pressed', String(paused)); };
-    pauseBtn.addEventListener('click', () => { paused = !paused; syncPause(); });
-    syncPause();
-
-    dispBtn.addEventListener('click', () => loadIndex().then(data => {
-      const onBelt = new Set(crates.map(c => c.getAttribute('href')));
-      const pool = data.filter(d => d.k === 'Post' && !onBelt.has(d.u));
-      if (!pool.length) return;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      const extras = crates.filter(c => c.dataset.extra);
-      if (crates.length >= 14 && extras.length) extras[0].remove();
-      const c = el('a', 'crate crate--post pop', '<span>+</span>');
-      c.href = pick.u; c.dataset.title = pick.t; c.dataset.kind = 'Post'; c.dataset.extra = '1';
-      c.setAttribute('aria-label', 'Post: ' + pick.t);
-      holder.appendChild(c); wire(c);
-      crates = $$('.crate', holder); prev.clear(); place(); select(c);
-    }));
-
-    let lastY = scrollY;
-    addEventListener('scroll', () => { boost = Math.min(900, boost + Math.abs(scrollY - lastY) * 6); lastY = scrollY; }, { passive: true });
-
-    const tick = t => {
-      const dt = Math.min(50, t - last) / 1000; last = t;
-      if (visible) {
-        const stopped = paused || hold;
-        const target = stopped ? 0 : BASE * Number(speedIn.value) + (reduce ? 0 : boost);
-        v += (target - v) * Math.min(1, dt * 7);
-        boost *= 0.9;
-        if (Math.abs(v) > 0.05) { off += v * dt; place(); }
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(t => { last = t; tick(t); });
-  }
-
-  /* ---------- small interactions ---------- */
+  /* ---------- small interactive details ---------- */
   function initName() {
     const h = $('.home-hero__name'); if (!h) return;
     const text = h.textContent.trim();
     h.setAttribute('aria-label', text);
-    h.innerHTML = text.split(' ').map(w => `<span style="white-space:nowrap" aria-hidden="true">${[...w].map(ch => `<span>${ch}</span>`).join('')}</span>`).join(' ');
+    h.innerHTML = text.split(' ').map(w => `<span class="hero-word" aria-hidden="true">${[...w].map(ch => `<span class="hero-char">${ch}</span>`).join('')}</span>`).join(' ');
+    if (reduce) return;
+    $$('.hero-char', h).forEach((ch, idx) => {
+      ch.addEventListener('pointerenter', () => window.InferenceSynth?.tick(0.35 + (idx % 7) * 0.08));
+    });
   }
+
   function initFilter() {
     const input = $('#post-filter'); if (!input) return;
     const rows = $$('.writing-item'), out = $('#post-filter-count');
@@ -275,23 +233,38 @@
       out.textContent = q.length ? `${shown} of ${rows.length} posts` : '';
     });
   }
+
   function initReveal() {
     const nodes = $$('.reveal');
     if (reduce || !('IntersectionObserver' in window)) return nodes.forEach(n => n.classList.add('in'));
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
     nodes.forEach(n => io.observe(n));
   }
-  function initTilt() {
+
+  function initSpotlightAndTilt() {
     if (reduce || !matchMedia('(hover: hover)').matches) return;
     $$('.garden-card, .notelist-feed, .related-group').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
-        card.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 9).toFixed(2) + 'deg');
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', `${x.toFixed(0)}px`);
+        card.style.setProperty('--my', `${y.toFixed(0)}px`);
+        card.style.setProperty('--ry', ((x / r.width - 0.5) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y / r.height) * 8).toFixed(2) + 'deg');
       });
-      card.addEventListener('pointerleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
+      card.addEventListener('pointerleave', () => {
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      });
+    });
+    $$('.writing-item').forEach(row => {
+      row.addEventListener('pointermove', e => {
+        const r = row.getBoundingClientRect();
+        row.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
+      });
     });
   }
+
   function initBack() {
     $$('a[data-back]').forEach(a => a.addEventListener('click', e => {
       let same = false;
@@ -300,18 +273,30 @@
     }));
   }
 
+  /* Secret keyboard easter egg: type "overclock" anywhere outside inputs */
+  let keyBuf = '';
   doc.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) {
-      e.preventDefault(); openPalette();
+      e.preventDefault(); openPalette(); return;
+    }
+    if (!typing && e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      keyBuf = (keyBuf + e.key.toLowerCase()).slice(-9);
+      if (keyBuf === 'overclock') {
+        keyBuf = '';
+        toggleOverclock();
+      }
     }
   });
 
   const start = () => {
     shiftLabel();
+    syncSfx();
     $$('[data-shift-toggle]').forEach(b => b.addEventListener('click', () => toggleShift(b)));
+    $$('[data-sfx-toggle]').forEach(b => b.addEventListener('click', toggleSfx));
     $$('[data-open-palette]').forEach(b => b.addEventListener('click', openPalette));
-    initName(); initFloor(); initMascot(); initFilter(); initReveal(); initTilt(); initBack();
+    $('#overclock-btn')?.addEventListener('click', toggleOverclock);
+    initName(); initMascot(); initFilter(); initReveal(); initSpotlightAndTilt(); initBack();
   };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })();

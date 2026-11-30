@@ -1,0 +1,29 @@
+<section class="home-section constellation-section reveal" aria-labelledby="constellation-title">
+  <div class="home-section__head">
+    <h2 class="home-section__title" id="constellation-title">Knowledge constellation</h2>
+    <div class="constellation-clusters" role="group" aria-label="Filter topic clusters">
+      <button type="button" class="cluster-btn is-active" data-cluster="all">All</button>
+      <button type="button" class="cluster-btn" data-cluster="ai">AI &amp; ML</button>
+      <button type="button" class="cluster-btn" data-cluster="systems">Systems</button>
+      <button type="button" class="cluster-btn" data-cluster="craft">Craft &amp; Life</button>
+      <button type="button" class="cluster-btn" data-cluster="garden">Garden</button>
+    </div>
+  </div>
+
+  <div class="constellation" id="constellation">
+    <div class="constellation__toolbar">
+      <span class="constellation__tip"><strong>FIG. 01 · EMBEDDING SPACE</strong> — Drag &amp; toss nodes · click to pulse · double-click to open</span>
+      <div class="constellation__btns">
+        <button type="button" class="constellation__btn" id="constellation-pulse">Attention pulse</button>
+        <button type="button" class="constellation__btn" id="constellation-scatter">Scatter</button>
+      </div>
+    </div>
+    <canvas class="constellation__canvas" aria-label="Interactive physics graph of essays, notes, and pages. Drag or flick nodes to explore connections."></canvas>
+    <div class="constellation__hud" aria-live="polite">
+      <span class="constellation__badge" id="constellation-kind">Graph</span>
+      <span class="constellation__name" id="constellation-name">Hover or click any glowing node to inspect an essay or note</span>
+      <span class="constellation__tags" id="constellation-tags"></span>
+      <a class="constellation__open" id="constellation-link" href="{{ '/posts' | relative_url }}">Browse all &rarr;</a>
+    </div>
+  </div>
+</section>

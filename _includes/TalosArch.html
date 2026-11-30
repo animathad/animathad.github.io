@@ -1,0 +1,70 @@
+<figure class="talos-fig talos-fig--arch" aria-labelledby="talos-fig2-cap">
+  <div class="talos-fig__head">
+    <div class="talos-fig__eyebrow">
+      <span class="talos-fig__num">FIGURE 2</span>
+      <span class="talos-fig__sep" aria-hidden="true">/</span>
+      <span>DUAL-MODE &amp; SPLIT-QUEUE ARCHITECTURE</span>
+    </div>
+    <span class="talos-fig__tag">One pipeline · Cloud + Local</span>
+  </div>
+
+  <div class="talos-arch">
+    <div class="talos-arch__col">
+      <span class="talos-arch__col-label">Entry points</span>
+      <div class="talos-node talos-node--entry">
+        <strong>Cloud PR Review</strong>
+        <span>Signed webhook or <code>/talos</code> comment</span>
+      </div>
+      <div class="talos-node talos-node--entry">
+        <strong>Local Pre-Flight Plugin</strong>
+        <span>Copilot CLI &amp; Claude Code on local diff</span>
+      </div>
+    </div>
+
+    <div class="talos-arch__bridge" aria-hidden="true">→</div>
+
+    <div class="talos-arch__col talos-arch__col--wide">
+      <span class="talos-arch__col-label">Execution &amp; control plane</span>
+      <div class="talos-node talos-node--control">
+        <strong>Dispatch &amp; State</strong>
+        <span>Redis dedup · quota reservations · head-commit supersession</span>
+      </div>
+      <div class="talos-arch__split">
+        <div class="talos-node">
+          <strong>Standard Queue</strong>
+          <span>Fast app-code diffs</span>
+        </div>
+        <div class="talos-node">
+          <strong>Heavy Queue</strong>
+          <span>Warm clone-cache repos</span>
+        </div>
+        <div class="talos-node talos-node--muted">
+          <strong>DLQ Worker</strong>
+          <span>Terminal state &amp; quota release</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="talos-arch__bridge" aria-hidden="true">→</div>
+
+    <div class="talos-arch__col">
+      <span class="talos-arch__col-label">Shared MCP &amp; quality layer</span>
+      <div class="talos-node talos-node--mcp">
+        <strong>SCM MCP Server</strong>
+        <span>REST/GraphQL + cached PR context</span>
+      </div>
+      <div class="talos-node talos-node--mcp">
+        <strong>Review-Tools MCP</strong>
+        <span>Schema validation &amp; diff formatting</span>
+      </div>
+      <div class="talos-node talos-node--muted">
+        <strong>Evals &amp; Telemetry</strong>
+        <span>Precision benchmarks &amp; latency</span>
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="talos-fig__cap" id="talos-fig2-cap">
+    <strong>Figure 2.</strong> Both cloud PR reviews and local pre-flight runs share the same specialist prompts and MCP tool contracts. In the cloud, a split-queue worker plane isolates heavy monorepo clones from fast diffs while Redis coordinates deduplication, quotas, and commit supersession.
+  </figcaption>
+</figure>

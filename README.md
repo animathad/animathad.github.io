@@ -32,8 +32,9 @@ and deployed to GitHub Pages via GitHub Actions.
 ## Editing the site
 
 - Identity, links, and settings: `_config.yml` (restart the server after changes).
-- Design system: `assets/css/factory.css` (colours, fonts, components).
-- Interactions: `assets/js/factory.js` (home-page conveyor belt, command palette, day/night shift, post filter).
+- Design system: `assets/css/factory.css` (vibrant editorial-futuristic Day/Night palette, components, command palette), `assets/css/inference.css` (homepage hero & constellation), and `assets/css/talos.css` (Talos visual explainers on `/projects`).
+- Interactive visuals: `_includes/Constellation.html` + `assets/js/constellation.js` (draggable physics knowledge graph powered by `site-index.json`) and `_includes/TalosExplainer.html` + `_includes/TalosArch.html` + `assets/js/talos-explainer.js` (interactive multi-agent code review walkthrough).
+- Shared interactions: `assets/js/synth.js` (opt-in Web Audio API feedback + event bus), `assets/js/neural-field.js` (interactive multi-color background attention lattice), and `assets/js/factory.js` (command palette, day/night lab toggle, Overclock mode, Sentinel orb, post filter).
 - Home page: `_includes/Homepage.html` · Nav: `_includes/Nav.html` · Footer: `_includes/Footer.html`.
 - About page: `pages/about.md`.
 

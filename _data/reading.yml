@@ -1,0 +1,37 @@
+# Reading list — books, papers, essays, and letters.
+# Add entries below; /reading and the homepage update automatically.
+#
+# Fields:
+#   title:    (required) Title of the book, paper, or essay
+#   author:   (optional) Author name(s)
+#   type:     (optional) book | paper | essay | letter | article
+#   status:   (required) reading | up-next | finished
+#   year:     (optional) Year read or published
+#   url:      (optional) External link or internal path (e.g. /post/...)
+#   note:     (optional) Short takeaway or why it's on the list
+#   favorite: (optional) true — marks standouts with a subtle indicator
+
+- title: "Berkshire Hathaway 1990 Shareholder Letter"
+  author: "Warren Buffett"
+  type: letter
+  status: finished
+  year: 2022
+  url: "https://www.berkshirehathaway.com/letters/1990.html"
+  note: "One of the annual letters I go back to re-read."
+  favorite: true
+
+# Example entries (uncomment and edit to add your own):
+#
+# - title: "Designing Data-Intensive Applications"
+#   author: "Martin Kleppmann"
+#   type: book
+#   status: reading
+#   year: 2026
+#   url: "https://dataintensive.net/"
+#   note: "Still the clearest mental model for distributed storage and streaming."
+#
+# - title: "Attention Is All You Need"
+#   author: "Vaswani et al."
+#   type: paper
+#   status: up-next
+#   url: "https://arxiv.org/abs/1706.03762"

@@ -542,10 +542,118 @@ a { color: var(--color-text-link); }
     padding-top: 0.15rem;
 }
 
+/* ---- Reading list ---- */
+.reading-group {
+    margin-top: 2.2rem;
+}
+.reading-group:first-of-type {
+    margin-top: 0.4rem;
+}
+
+.reading-group__count {
+    font-family: var(--primary-font-family);
+    font-size: 0.8rem;
+    color: var(--color-text-sub);
+}
+
+.reading-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.reading-item {
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+.reading-item:last-child {
+    border-bottom: 0;
+}
+
+.reading-item__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.reading-item__heading {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.reading-item__title {
+    font-family: var(--secondary-font-family);
+    font-size: 1.24rem;
+    color: var(--color-text-main);
+    line-height: 1.3;
+    text-decoration: none;
+    transition: color 0.12s ease;
+}
+a.reading-item__title:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.reading-item__ext {
+    font-family: var(--primary-font-family);
+    font-size: 0.82rem;
+    color: var(--color-text-sub);
+    transition: color 0.12s ease;
+}
+a.reading-item__title:hover .reading-item__ext {
+    color: var(--accent);
+}
+
+.reading-item__fav {
+    font-size: 0.85rem;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.reading-item__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+}
+
+.reading-item__year {
+    font-family: var(--primary-font-family);
+    font-size: 0.8rem;
+    color: var(--color-text-sub);
+    white-space: nowrap;
+}
+
+.reading-item__author {
+    font-family: var(--primary-font-family);
+    font-size: 0.86rem;
+    color: var(--color-text-sub);
+    margin-top: 0.15rem;
+}
+
+.reading-item__note {
+    font-family: var(--primary-font-family);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-text-sub);
+    margin: 0.4rem 0 0;
+}
+
+.reading-empty {
+    font-family: var(--secondary-font-family);
+    font-style: italic;
+    color: var(--color-text-sub);
+    margin-top: 1.2rem;
+}
+
 /* ---- Responsive ---- */
 @media (max-width: 640px) {
     .garden-grid { grid-template-columns: 1fr; }
     .section { padding: 1.4rem 1.2rem 3rem; }
     .about-facts li { flex-direction: column; gap: 0.15rem; }
     .about-facts li span:first-child { min-width: 0; }
+    .reading-item__top { flex-direction: column; gap: 0.35rem; }
 }

@@ -67,3 +67,37 @@
     </div>
 </section>
 {%- endif -%}
+
+{%- if site.data.reading and site.data.reading.size > 0 -%}
+{%- assign active_reading = site.data.reading | where: "status", "reading" -%}
+{%- if active_reading.size > 0 -%}
+  {%- assign home_reading = active_reading | slice: 0, 3 -%}
+  {%- assign home_reading_title = "Currently reading" -%}
+{%- else -%}
+  {%- assign home_reading = site.data.reading | slice: 0, 3 -%}
+  {%- assign home_reading_title = "Reading list" -%}
+{%- endif -%}
+<section class="home-section">
+    <div class="home-section__head">
+        <h2 class="home-section__title">{{ home_reading_title }}</h2>
+        <a class="home-section__more" href="{{ '/reading' | relative_url }}">Full list →</a>
+    </div>
+    {%- for item in home_reading -%}
+    {%- if item.url -%}
+      {%- if item.url contains "://" -%}
+      <a class="writing-item" href="{{ item.url }}" target="_blank" rel="noopener">
+      {%- else -%}
+      <a class="writing-item" href="{{ item.url | relative_url }}">
+      {%- endif -%}
+        <span class="writing-item__title">{{ item.title }}</span>
+        <span class="writing-item__date">{%- if item.author -%}{{ item.author }}{%- elsif item.year -%}{{ item.year }}{%- endif -%}</span>
+      </a>
+    {%- else -%}
+    <div class="writing-item">
+        <span class="writing-item__title">{{ item.title }}</span>
+        <span class="writing-item__date">{%- if item.author -%}{{ item.author }}{%- elsif item.year -%}{{ item.year }}{%- endif -%}</span>
+    </div>
+    {%- endif -%}
+    {%- endfor -%}
+</section>
+{%- endif -%}

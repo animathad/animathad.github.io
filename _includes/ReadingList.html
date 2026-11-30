@@ -1,0 +1,62 @@
+{%- comment -%}
+  Renders the reading list from _data/reading.yml, grouped by status:
+  reading ("Currently reading"), up-next ("Up next"), finished ("Finished").
+{%- endcomment -%}
+
+{%- assign reading_items = site.data.reading -%}
+
+{%- if reading_items and reading_items.size > 0 -%}
+  {%- assign groups = "reading:Currently reading|up-next:Up next|finished:Finished" | split: "|" -%}
+  {%- for group in groups -%}
+    {%- assign parts = group | split: ":" -%}
+    {%- assign group_status = parts[0] -%}
+    {%- assign group_label = parts[1] -%}
+    {%- assign items = reading_items | where: "status", group_status -%}
+    {%- if items.size > 0 -%}
+    <section class="reading-group">
+      <div class="home-section__head">
+        <h2 class="home-section__title">{{ group_label }}</h2>
+        <span class="reading-group__count">{{ items.size }}</span>
+      </div>
+      <ul class="reading-list">
+        {%- for item in items -%}
+        <li class="reading-item">
+          <div class="reading-item__top">
+            <div class="reading-item__heading">
+              {%- if item.url -%}
+                {%- if item.url contains "://" -%}
+                <a class="reading-item__title" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}<span class="reading-item__ext" aria-hidden="true"> ↗</span></a>
+                {%- else -%}
+                <a class="reading-item__title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                {%- endif -%}
+              {%- else -%}
+              <span class="reading-item__title">{{ item.title }}</span>
+              {%- endif -%}
+              {%- if item.favorite -%}
+              <span class="reading-item__fav" title="Favorite" aria-label="Favorite">✦</span>
+              {%- endif -%}
+            </div>
+            <div class="reading-item__meta">
+              {%- if item.type -%}
+              <span class="tag">{{ item.type }}</span>
+              {%- endif -%}
+              {%- if item.year -%}
+              <span class="reading-item__year">{{ item.year }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+          {%- if item.author -%}
+          <div class="reading-item__author">{{ item.author }}</div>
+          {%- endif -%}
+          {%- if item.note -%}
+          <p class="reading-item__note">{{ item.note }}</p>
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  <p class="reading-empty">Nothing listed yet — check back soon.</p>
+{%- endif -%}

@@ -8,6 +8,7 @@
     <a href="{{ '/posts' | relative_url }}"{% if page.url == '/posts' or page.content-type == 'post' %} aria-current="page"{% endif %}>Blog</a>
     <a href="{{ '/notes' | relative_url }}"{% if page.url == '/notes' or page.content-type == 'notes' %} aria-current="page"{% endif %}>Garden</a>
     <a href="{{ '/projects' | relative_url }}"{% if page.url == '/projects' %} aria-current="page"{% endif %}>Projects</a>
+    <a href="{{ '/reading' | relative_url }}"{% if page.url == '/reading' %} aria-current="page"{% endif %}>Reading</a>
     <a href="{{ '/about' | relative_url }}"{% if page.url == '/about' %} aria-current="page"{% endif %}>About</a>
   </nav>
   <div class="topbar__tools">

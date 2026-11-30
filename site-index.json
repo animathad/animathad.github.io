@@ -12,5 +12,6 @@ permalink: /site-index.json
 {"t":"Blog","u":"{{ '/posts' | relative_url }}","k":"Page","y":"2026","tags":["writing"]},
 {"t":"Garden","u":"{{ '/notes' | relative_url }}","k":"Page","y":"2026","tags":["garden"]},
 {"t":"Projects","u":"{{ '/projects' | relative_url }}","k":"Page","y":"2026","tags":["ai","systems","adobe"]},
+{"t":"Reading","u":"{{ '/reading' | relative_url }}","k":"Page","y":"2026","tags":["reading","books"]},
 {"t":"About","u":"{{ '/about' | relative_url }}","k":"Page","y":"2026","tags":["bio"]}
 ]

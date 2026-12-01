@@ -51,27 +51,27 @@
   const colors = () => {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     return dark ? {
-      bg: '#141129',
-      grid: 'rgba(167, 139, 250, 0.08)',
-      ai: '#ff5c8a',
-      systems: '#38bdf8',
-      garden: '#2ee6a6',
-      craft: '#ffb703',
-      text: '#f8f6ff',
-      muted: 'rgba(193, 186, 224, 0.32)',
-      edge: 'rgba(167, 139, 250, ',
-      pulse: '#ffb703'
+      bg: '#1c1b19',
+      grid: 'rgba(250, 249, 245, 0.05)',
+      ai: '#e08365',
+      systems: '#7ba1bd',
+      garden: '#6fa37e',
+      craft: '#d4a459',
+      text: '#faf9f5',
+      muted: 'rgba(168, 166, 158, 0.34)',
+      edge: 'rgba(250, 249, 245, ',
+      pulse: '#e08365'
     } : {
-      bg: '#141129',
-      grid: 'rgba(167, 139, 250, 0.08)',
-      ai: '#ff5c8a',
-      systems: '#38bdf8',
-      garden: '#2ee6a6',
-      craft: '#ffb703',
-      text: '#f8f6ff',
-      muted: 'rgba(193, 186, 224, 0.3)',
-      edge: 'rgba(56, 189, 248, ',
-      pulse: '#ff5c8a'
+      bg: '#f0eee6',
+      grid: 'rgba(20, 20, 19, 0.05)',
+      ai: '#d97757',
+      systems: '#52738c',
+      garden: '#4e7a5b',
+      craft: '#b8863b',
+      text: '#141413',
+      muted: 'rgba(94, 93, 89, 0.32)',
+      edge: 'rgba(20, 20, 19, ',
+      pulse: '#d97757'
     };
   };
 
@@ -417,7 +417,7 @@
     }
 
     /* Draw nodes & labels */
-    ctx.font = '500 10px "Martian Mono", monospace';
+    ctx.font = '500 10.5px "IBM Plex Mono", monospace';
     ctx.textBaseline = 'middle';
 
     for (let i = 0; i < nodes.length; i++) {

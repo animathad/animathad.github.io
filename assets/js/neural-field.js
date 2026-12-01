@@ -29,23 +29,23 @@
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     if (dark) {
       return {
-        node: 'rgba(56, 189, 248, 0.45)',
-        nodeHot: 'rgba(255, 92, 138, 0.95)',
-        spectrum: ['rgba(255, 92, 138, 0.55)', 'rgba(56, 189, 248, 0.55)', 'rgba(46, 230, 166, 0.55)', 'rgba(255, 183, 3, 0.55)', 'rgba(167, 139, 250, 0.55)'],
-        edge: 'rgba(167, 139, 250, ',
-        ray: 'rgba(56, 189, 248, ',
-        amber: 'rgba(255, 92, 138, ',
-        label: 'rgba(255, 183, 3, 0.85)'
+        node: 'rgba(168, 166, 158, 0.24)',
+        nodeHot: 'rgba(224, 131, 101, 0.72)',
+        spectrum: ['rgba(224, 131, 101, 0.32)', 'rgba(123, 161, 189, 0.28)', 'rgba(111, 163, 126, 0.28)', 'rgba(212, 164, 89, 0.28)', 'rgba(168, 166, 158, 0.24)'],
+        edge: 'rgba(250, 249, 245, ',
+        ray: 'rgba(224, 131, 101, ',
+        amber: 'rgba(224, 131, 101, ',
+        label: 'rgba(224, 131, 101, 0.65)'
       };
     }
     return {
-      node: 'rgba(37, 99, 235, 0.36)',
-      nodeHot: 'rgba(230, 46, 92, 0.9)',
-      spectrum: ['rgba(230, 46, 92, 0.45)', 'rgba(37, 99, 235, 0.45)', 'rgba(0, 168, 126, 0.45)', 'rgba(255, 122, 0, 0.45)', 'rgba(124, 58, 237, 0.45)'],
-      edge: 'rgba(37, 99, 235, ',
-      ray: 'rgba(230, 46, 92, ',
-      amber: 'rgba(255, 122, 0, ',
-      label: 'rgba(230, 46, 92, 0.78)'
+      node: 'rgba(20, 20, 19, 0.16)',
+      nodeHot: 'rgba(217, 119, 87, 0.72)',
+      spectrum: ['rgba(217, 119, 87, 0.32)', 'rgba(82, 115, 140, 0.24)', 'rgba(78, 122, 91, 0.24)', 'rgba(184, 134, 59, 0.24)', 'rgba(20, 20, 19, 0.16)'],
+      edge: 'rgba(20, 20, 19, ',
+      ray: 'rgba(217, 119, 87, ',
+      amber: 'rgba(217, 119, 87, ',
+      label: 'rgba(194, 94, 62, 0.68)'
     };
   };
 
@@ -206,7 +206,7 @@
         ctx.lineTo(n.x, n.y);
         ctx.stroke();
         if (idx < 2 && w > 0.24) {
-          ctx.font = '500 9px "Martian Mono", monospace';
+          ctx.font = '500 9.5px "IBM Plex Mono", monospace';
           ctx.fillStyle = p.label;
           ctx.fillText(w.toFixed(2), n.x + 6, n.y - 5);
         }

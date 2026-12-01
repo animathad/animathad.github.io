@@ -1,49 +1,48 @@
-/* Homepage hero + Embedding Space Constellation (vibrant editorial-futuristic palette). */
+/* Homepage hero + Embedding Space Constellation (Anthropic warm editorial palette). */
 
 .inference-hero {
   display: block;
-  padding: clamp(2rem, 4vw, 3.4rem) 0 3rem;
-  border-bottom: 1.5px solid var(--border-col);
+  padding: clamp(2.2rem, 4.5vw, 3.8rem) 0 3.2rem;
+  border-bottom: 1px solid var(--border-col);
 }
 
 .inference-bio {
-  max-width: 52rem;
+  max-width: 50rem;
 }
 
 /* ---- FIG. 01 · Knowledge Constellation ---- */
 .constellation-clusters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.38rem;
+  gap: 0.4rem;
 }
 
 .cluster-btn {
-  font: 500 0.66rem/1 var(--mono-font-family);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.44rem 0.75rem;
-  border-radius: 6px;
+  font: 500 0.76rem/1 var(--primary-font-family);
+  padding: 0.46rem 0.82rem;
+  border-radius: 999px;
   border: 1px solid var(--border-col);
   background: var(--panel);
-  color: var(--ink);
+  color: var(--sub);
   cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
-.cluster-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-.cluster-btn.is-active { background: var(--accent); color: #ffffff; border-color: var(--accent); font-weight: 600; }
-.cluster-btn[data-cluster="systems"].is-active { background: var(--accent-2); border-color: var(--accent-2); }
-.cluster-btn[data-cluster="craft"].is-active { background: var(--hot); border-color: var(--hot); color: #16100a; }
-.cluster-btn[data-cluster="garden"].is-active { background: var(--mint); border-color: var(--mint); color: #091d17; }
+.cluster-btn:hover { border-color: var(--accent); color: var(--ink); }
+.cluster-btn.is-active { background: var(--hi); color: var(--on-hi); border-color: var(--hi); font-weight: 500; }
+.cluster-btn[data-cluster="ai"].is-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.cluster-btn[data-cluster="systems"].is-active { background: var(--accent-2); border-color: var(--accent-2); color: #ffffff; }
+.cluster-btn[data-cluster="craft"].is-active { background: var(--sun); border-color: var(--sun); color: #ffffff; }
+.cluster-btn[data-cluster="garden"].is-active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
 
 .constellation {
-  margin-top: 1.15rem;
-  border-radius: 10px;
+  margin-top: 1.25rem;
+  border-radius: 12px;
   overflow: hidden;
-  background: #141129;
-  border: 1.5px solid rgba(167, 139, 250, 0.32);
-  box-shadow: 0 22px 48px -20px rgba(20, 14, 54, 0.55);
-  color: #f8f6ff;
+  background: var(--surface);
+  border: 1px solid var(--border-col);
+  box-shadow: var(--drop);
+  color: var(--ink);
 }
 
 .constellation__toolbar {
@@ -52,21 +51,21 @@
   justify-content: space-between;
   gap: 0.8rem;
   flex-wrap: wrap;
-  padding: 0.72rem 1rem;
-  background: #1b1636;
-  border-bottom: 1px solid rgba(167, 139, 250, 0.22);
+  padding: 0.78rem 1.05rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border-col);
 }
 
 .constellation__tip {
-  font: 400 0.65rem/1.4 var(--mono-font-family);
-  color: #c1bae0;
-  letter-spacing: 0.03em;
+  font: 400 0.68rem/1.4 var(--mono-font-family);
+  color: var(--sub);
+  letter-spacing: 0.02em;
 }
 
 .constellation__tip strong {
-  color: #ff5c8a;
+  color: var(--accent);
   font-weight: 600;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
 }
 
 .constellation__btns {
@@ -75,22 +74,20 @@
 }
 
 .constellation__btn {
-  font: 600 0.62rem/1 var(--mono-font-family);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.46rem 0.72rem;
-  border-radius: 5px;
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  background: rgba(56, 189, 248, 0.12);
-  color: #7dd3fc;
+  font: 500 0.74rem/1 var(--primary-font-family);
+  padding: 0.46rem 0.78rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-col);
+  background: var(--surface);
+  color: var(--ink);
   cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .constellation__btn:hover {
-  background: #38bdf8;
-  color: #0d1626;
-  transform: translateY(-1px);
+  background: var(--hi);
+  border-color: var(--hi);
+  color: var(--on-hi);
 }
 
 .constellation__canvas {
@@ -105,49 +102,46 @@
   align-items: center;
   gap: 0.75rem 1rem;
   flex-wrap: wrap;
-  padding: 0.8rem 1rem;
-  background: #1b1636;
-  border-top: 1px solid rgba(167, 139, 250, 0.22);
+  padding: 0.85rem 1.05rem;
+  background: var(--panel);
+  border-top: 1px solid var(--border-col);
 }
 
 .constellation__badge {
-  font: 600 0.62rem/1 var(--mono-font-family);
+  font: 500 0.64rem/1 var(--mono-font-family);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.3rem 0.55rem;
-  border-radius: 4px;
-  background: rgba(255, 183, 3, 0.16);
-  color: #ffb703;
-  border: 1px solid rgba(255, 183, 3, 0.42);
+  padding: 0.32rem 0.58rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--link);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .constellation__name {
-  font: 600 0.94rem/1.35 var(--primary-font-family);
-  color: #f8f6ff;
+  font: 500 1.04rem/1.35 var(--secondary-font-family);
+  color: var(--ink);
 }
 
 .constellation__tags {
-  font: 400 0.64rem/1.2 var(--mono-font-family);
-  color: #a79fd1;
+  font: 400 0.66rem/1.2 var(--mono-font-family);
+  color: var(--sub);
 }
 
 .constellation__open {
   margin-left: auto;
-  font: 600 0.68rem/1 var(--mono-font-family);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font: 500 0.8rem/1 var(--primary-font-family);
   text-decoration: none;
-  padding: 0.5rem 0.85rem;
-  border-radius: 5px;
-  background: #ff5c8a;
-  color: #ffffff;
-  transition: background 0.14s ease, transform 0.12s ease;
+  padding: 0.52rem 0.92rem;
+  border-radius: 7px;
+  background: var(--hi);
+  color: var(--on-hi);
+  transition: background 0.14s ease, color 0.14s ease;
 }
 
 .constellation__open:hover {
-  background: #ff7a9f;
+  background: var(--accent);
   color: #ffffff;
-  transform: translateY(-1px);
 }
 
 @media (max-width: 640px) {

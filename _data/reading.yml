@@ -11,6 +11,14 @@
 #   note:     (optional) Short takeaway or why it's on the list
 #   favorite: (optional) true — marks standouts with a subtle indicator
 
+- title: "Heretic"
+  author: "p-e-w"
+  type: article
+  status: up-next
+  year: 2026
+  url: "https://github.com/p-e-w/heretic"
+  note: "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more."
+
 - title: "Berkshire Hathaway 1990 Shareholder Letter"
   author: "Warren Buffett"
   type: letter
